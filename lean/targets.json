@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034400-81E9-AmplitudeDampingFiniteMeasurePrepareCloning",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $N\\ge 1$, consider the task of using $N$ queries to an unknown qubit amplitude-damping channel $\\mathcal E_\\gamma$ and reproducing the joint channel $\\mathcal E_\\gamma^{\\otimes N}$ for every $\\gamma\\in[0,1]$. Prove the finite-outcome, trace-pairing case of the conjecture that measure-and-prepare cannot achieve this task exactly.\n\nWrite $J_\\gamma$ for the unnormalized Choi matrix of $\\mathcal E_\\gamma$. Precisely, prove that there are no finite outcome count $L$ and two families of matrices $(T_\\ell)_{\\ell=0}^{L-1}$ and $(K_\\ell)_{\\ell=0}^{L-1}$, all fixed independently of $\\gamma$, with the following properties. Each $T_\\ell$ is a complex matrix on the $N$-fold Choi space and each $K_\\ell$ is the unnormalized Choi matrix of an arbitrary global $N$-qubit channel. For every $\\gamma\\in[0,1]$, the weights $p_\\ell(\\gamma)=\\operatorname{Tr}(T_\\ell J_\\gamma^{\\otimes N})$ are real and nonnegative and satisfy\n$$\n\\sum_{\\ell=0}^{L-1}p_\\ell(\\gamma)=1,\\qquad\n\\sum_{\\ell=0}^{L-1}p_\\ell(\\gamma)K_\\ell=J_\\gamma^{\\otimes N}.\n$$",
+          "title": "Sekatski–Guryanova–Kothakonda–Skotiniotis conjecture on finite-outcome amplitude-damping cloning at equal counts",
+          "value": "The coherent construction in the paper is exact when $N=M$. The finite-outcome case isolates the obstruction that occurs when all dependence on the unknown channel must pass through a classical outcome, while each preparation can still be a global channel."
+        },
+        "zh": {
+          "statement": "对每个整数 $N\\ge 1$，考虑用 $N$ 次查询访问未知的单量子比特振幅阻尼信道 $\\mathcal E_\\gamma$，并对所有 $\\gamma\\in[0,1]$ 精确实现联合信道 $\\mathcal E_\\gamma^{\\otimes N}$。证明在测量结果数有限、权重由迹配对给出的情形下，测量后制备过程无法完成这一任务。\n\n记 $J_\\gamma$ 为 $\\mathcal E_\\gamma$ 的未归一化 Choi 矩阵。具体地，证明不存在有限结果数 $L$ 以及两族与 $\\gamma$ 无关的固定矩阵 $(T_\\ell)_{\\ell=0}^{L-1}$ 和 $(K_\\ell)_{\\ell=0}^{L-1}$，满足以下条件。每个 $T_\\ell$ 是 $N$ 重 Choi 空间上的复矩阵，每个 $K_\\ell$ 是任意全局 $N$ 量子比特信道的未归一化 Choi 矩阵。对每个 $\\gamma\\in[0,1]$，权重 $p_\\ell(\\gamma)=\\operatorname{Tr}(T_\\ell J_\\gamma^{\\otimes N})$ 均为非负实数，而且满足\n$$\n\\sum_{\\ell=0}^{L-1}p_\\ell(\\gamma)=1,\\qquad\n\\sum_{\\ell=0}^{L-1}p_\\ell(\\gamma)K_\\ell=J_\\gamma^{\\otimes N}.\n$$",
+          "title": "Sekatski–Guryanova–Kothakonda–Skotiniotis 猜想的有限结果情形：等查询数与输出数下的振幅阻尼信道精确克隆",
+          "value": "论文中的相干构造在 $N=M$ 时达到精确克隆。有限结果情形考察当未知信道的信息必须通过一个经典测量结果传递时，允许任意全局信道制备是否仍能达到同样的精确性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pavel Sekatski",
+          "Yelena Guryanova",
+          "Naga Bhavya Teja Kothakonda",
+          "Michalis Skotiniotis"
+        ],
+        "locator": "§ V D 4, p. 17, paragraph after Eq. (98), the conjecture at N = M. This registration takes the finite-outcome case with trace-pairing weights.",
+        "path": "README.md",
+        "prior_credit": "Sekatski, Guryanova, Kothakonda and Skotiniotis give an exact coherent construction at N = M in § V D 3, Eq. (96), and state the measure-and-prepare conjecture in § V D 4. TrureTuring proves the finite-outcome, trace-pairing case in D5.S3.Quantum.QuantumChannels.AmplitudeDampingMeasurePrepareCloning.result at 60e05b8f00446405fcf3d4251896a4c004852ef7. Its statement allows any natural query count and any positive output count, and this target sets both equal to N.",
+        "revision": "8d6e276794b2f17c5776c70e2bf6511b7348a897",
+        "sha256": "24fa41c523baf5a499948705616a681876feb5d982e5676157dbbeaa6600a8d4"
+      },
+      "state": "preparing",
+      "target_digest": "8976a3840e5e403b16b940a2036237e13389f06d9d954246b2e4d8f8097c3a0f"
+    }
+  }
 }
