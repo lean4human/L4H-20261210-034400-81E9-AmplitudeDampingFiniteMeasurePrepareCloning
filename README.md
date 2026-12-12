@@ -12,7 +12,7 @@ $$
 
 ## Source or original work
 
-Trureturing, No perfect measure-and-prepare cloning of amplitude-damping channels, commit 60e05b8f00446405fcf3d4251896a4c004852ef7. The theorem and its proof are at lines 230 through 254. The definitions and statement are at lines 27 through 53. Taking both counts to be the same positive integer proves the finite trace-pairing impossibility. The broader conjecture that motivates this finite matrix result appears in Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda and Michalis Skotiniotis, Cloning Quantum Channels, arXiv:2509.08059v1 (9 September 2025), DOI 10.48550/arXiv.2509.08059. Section Five, subsection D, part four, page seventeen, first paragraph after Equation Ninety-Eight. The authors conjecture impossibility for any measure-and-prepare process at equal query and output counts.
+Trureturing, No perfect measure-and-prepare cloning of amplitude-damping channels, commit 60e05b8f00446405fcf3d4251896a4c004852ef7. Definitions and finite claim at lines 27 through 53. The theorem and proof at lines 230 through 254 exclude exact cloning with finitely many trace-pairing outcomes for any natural query count and any positive output count. Taking both counts to be the same positive integer proves the full frozen statement. Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda and Michalis Skotiniotis, Cloning Quantum Channels, arXiv:2509.08059v1 (9 September 2025), DOI 10.48550/arXiv.2509.08059. Section Five, subsection D, part four, page seventeen, first paragraph after Equation Ninety-Eight. The authors conjecture that every measure-and-prepare process fails to clone amplitude-damping channels exactly at equal query and output counts. This conjecture motivates the finite trace-pairing specialization.
 
 ## Definitions and assumptions
 
@@ -32,13 +32,13 @@ The entries of $J_\gamma^{\otimes N}$ are the products of the corresponding sing
 
 Authors: Trureturing
 
-Location: The theorem and its proof are at lines 230 through 254. The definitions and statement are at lines 27 through 53. Taking both counts to be the same positive integer proves the finite trace-pairing impossibility.
+Location: Definitions and finite claim at lines 27 through 53. The theorem and proof at lines 230 through 254 exclude exact cloning with finitely many trace-pairing outcomes for any natural query count and any positive output count. Taking both counts to be the same positive integer proves the full frozen statement.
 
 Registration kind: `written-result`
 
-Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda and Michalis Skotiniotis give the coherent construction in Equation Ninety-Six and pose the broader measure-and-prepare conjecture on page seventeen. Trureturing proves the finite matrix result for any natural query count and any positive output count. The present statement sets both counts to the same positive integer.
+Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda and Michalis Skotiniotis posed the conjecture for arbitrary measure-and-prepare processes on page seventeen, in the first paragraph after Equation Ninety-Eight. Trureturing proved the finite trace-pairing theorem in the cited fixed declaration. The present statement specializes that theorem to equal positive query and output counts.
 
-Previous manuscript commit: `8d6e276794b2f17c5776c70e2bf6511b7348a897`
+Previous manuscript commit: `bed2200f4f8636b65d59748ef358a0f56869ebcc`
 
 ## 中文题名
 
@@ -54,9 +54,23 @@ $$
 \sum_{\ell=0}^{L-1}p_\ell(\gamma)K_\ell=J_\gamma^{\otimes N}.
 $$
 
+## 中文假设
+
+在计算基下，$\mathcal E_\gamma$ 的 Kraus 算子为
+$$
+A_0=\begin{pmatrix}1&0\\0&\sqrt{1-\gamma}\end{pmatrix},
+\qquad
+A_1=\begin{pmatrix}0&\sqrt{\gamma}\\0&0\end{pmatrix}.
+$$
+未归一化 Choi 矩阵的指标依次为参考位和输出位，其元素为
+$$
+J_\gamma[(r,o),(r',o')]=\sum_{k=0}^1 A_k[o,r]\,\overline{A_k[o',r']}.
+$$
+$J_\gamma^{\otimes N}$ 的矩阵元为各位对应矩阵元的乘积。对每个 $\ell$，制备矩阵 $K_\ell$ 须为半正定矩阵，并满足 $\operatorname{Tr}_{\mathrm{out}}K_\ell=I_{2^N}$，其中偏迹取遍所有输出位。有限结果数 $L$ 取非负整数。每个固定的 $T_\ell$ 可为任意复矩阵，只需其诱导的权重满足题述条件。
+
 ## 中文来源说明
 
-Trureturing，《No perfect measure-and-prepare cloning of amplitude-damping channels》，固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7。定理及证明见第 230 至 254 行，定义及命题见第 27 至 53 行。查询次数与输出副本数取同一正整数，即证明有限结果迹配对情形的不可行性。有限矩阵结果所涉及的更广猜想见Pavel Sekatski、Yelena Guryanova、Naga Bhavya Teja Kothakonda 与 Michalis Skotiniotis，《Cloning Quantum Channels》，arXiv:2509.08059v1（2025 年 9 月 9 日），DOI 10.48550/arXiv.2509.08059。第五节 D 小节第四部分，第十七页式九十八后首段。作者猜想在查询次数与输出副本数相等时，任意测量后制备过程都无法精确克隆。
+Trureturing，《No perfect measure-and-prepare cloning of amplitude-damping channels》，固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7。第 27 至 53 行给出定义及有限情形命题，第 230 至 254 行给出定理及证明。定理排除任意自然数查询次数及任意正整数输出副本数下的有限结果迹配对精确克隆。查询次数与输出副本数取同一正整数即得本题完整结论。Pavel Sekatski、Yelena Guryanova、Naga Bhavya Teja Kothakonda 与 Michalis Skotiniotis，《Cloning Quantum Channels》，arXiv:2509.08059v1（2025 年 9 月 9 日），DOI 10.48550/arXiv.2509.08059。第五节 D 小节第四部分，第十七页式九十八后首段。作者猜想在查询次数与输出副本数相等时，任意测量后制备过程都无法精确克隆振幅阻尼信道。该猜想是本题有限结果迹配对特例的背景。
 
 ## Mathematical value
 
