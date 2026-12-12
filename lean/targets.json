@@ -28,11 +28,11 @@
         "authors": [
           "Trureturing"
         ],
-        "locator": "The theorem and its proof are at lines 230 through 254. The definitions and statement are at lines 27 through 53. Taking both counts to be the same positive integer proves the finite trace-pairing impossibility.",
+        "locator": "Definitions and finite claim at lines 27 through 53. The theorem and proof at lines 230 through 254 exclude exact cloning with finitely many trace-pairing outcomes for any natural query count and any positive output count. Taking both counts to be the same positive integer proves the full frozen statement.",
         "path": "README.md",
-        "prior_credit": "Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda and Michalis Skotiniotis give the coherent construction in Equation Ninety-Six and pose the broader measure-and-prepare conjecture on page seventeen. Trureturing proves the finite matrix result for any natural query count and any positive output count. The present statement sets both counts to the same positive integer.",
-        "revision": "bed2200f4f8636b65d59748ef358a0f56869ebcc",
-        "sha256": "76d681a4579b1f3c37af4aaff30d110910933db24b021ac7fb3b2b1fced68267"
+        "prior_credit": "Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda and Michalis Skotiniotis posed the conjecture for arbitrary measure-and-prepare processes on page seventeen, in the first paragraph after Equation Ninety-Eight. Trureturing proved the finite trace-pairing theorem in the cited fixed declaration. The present statement specializes that theorem to equal positive query and output counts.",
+        "revision": "3a7cd8a362c95e56d724f4877f19cfdbd4cd09b4",
+        "sha256": "ff7f11c7a002d2df9cc4937ca12e9a5b99bc3ead402d9e10b46b0159aa7aaed0"
       },
       "state": "preparing",
       "target_digest": "8976a3840e5e403b16b940a2036237e13389f06d9d954246b2e4d8f8097c3a0f"
