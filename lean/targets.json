@@ -11,31 +11,34 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For each integer $N\\ge 1$, consider the task of using $N$ queries to an unknown qubit amplitude-damping channel $\\mathcal E_\\gamma$ and reproducing the joint channel $\\mathcal E_\\gamma^{\\otimes N}$ for every $\\gamma\\in[0,1]$. Prove that a measure-and-prepare scheme with finitely many outcomes and trace-pairing weights cannot achieve this task exactly.\n\nWrite $J_\\gamma$ for the unnormalized Choi matrix of $\\mathcal E_\\gamma$. Precisely, prove that there are no finite outcome count $L$ and two families of matrices $(T_\\ell)_{\\ell=0}^{L-1}$ and $(K_\\ell)_{\\ell=0}^{L-1}$, all fixed independently of $\\gamma$, with the following properties. Each $T_\\ell$ is a complex matrix on the $N$-fold Choi space and each $K_\\ell$ is the unnormalized Choi matrix of an arbitrary global $N$-qubit channel. For every $\\gamma\\in[0,1]$, the weights $p_\\ell(\\gamma)=\\operatorname{Tr}(T_\\ell J_\\gamma^{\\otimes N})$ are real and nonnegative and satisfy\n$$\n\\sum_{\\ell=0}^{L-1}p_\\ell(\\gamma)=1,\\qquad\n\\sum_{\\ell=0}^{L-1}p_\\ell(\\gamma)K_\\ell=J_\\gamma^{\\otimes N}.\n$$",
-          "title": "No exact amplitude-damping channel cloning with finite trace-pairing outcomes at equal query and output counts",
+          "statement": "Let $\\mathcal D=\\{\\mathcal E_\\gamma:\\gamma\\in[0,1]\\}$ be the qubit amplitude-damping family. For each positive integer $N$, the authors conjecture that no deterministic measure-and-prepare process using $N$ queries of the same unknown $\\mathcal E_\\gamma$ can produce the joint channel $\\mathcal E_\\gamma^{\\otimes N}$ exactly for every $\\gamma\\in[0,1]$.\n\nThe measurement can have an arbitrary measurable outcome space $(\\Omega,\\Sigma)$, including continuous outcomes, and can use the query slots in a general process. If $\\mu_\\gamma$ is its outcome law and $K(\\omega)$ is the unnormalized Choi matrix of the global channel prepared at outcome $\\omega$, the exactness condition to rule out is\n$$\n\\int_\\Omega K(\\omega)\\,d\\mu_\\gamma(\\omega)=J_\\gamma^{\\otimes N}\n\\qquad\\text{for every }\\gamma\\in[0,1].\n$$\nHere $J_\\gamma$ is the unnormalized Choi matrix of $\\mathcal E_\\gamma$. One fixed measurement and one fixed conditional preparation must satisfy the equation simultaneously for the entire family.",
+          "title": "Sekatski–Guryanova–Kothakonda–Skotiniotis conjecture on exact measure-and-prepare cloning of amplitude-damping channels",
           "value": "The coherent construction is exact when the number of queries equals the number of outputs. The finite matrix result shows the obstruction when information about the unknown channel passes through one of finitely many classical outcomes with trace-pairing weights. Each outcome may prescribe an arbitrary global channel."
         },
         "zh": {
-          "statement": "对每个整数 $N\\ge 1$，考虑用 $N$ 次查询访问未知的单量子比特振幅阻尼信道 $\\mathcal E_\\gamma$，并对所有 $\\gamma\\in[0,1]$ 精确实现联合信道 $\\mathcal E_\\gamma^{\\otimes N}$。证明在测量结果数有限、权重由迹配对给出的情形下，测量后制备过程无法完成这一任务。\n\n记 $J_\\gamma$ 为 $\\mathcal E_\\gamma$ 的未归一化 Choi 矩阵。具体地，证明不存在有限结果数 $L$ 以及两族与 $\\gamma$ 无关的固定矩阵 $(T_\\ell)_{\\ell=0}^{L-1}$ 和 $(K_\\ell)_{\\ell=0}^{L-1}$，满足以下条件。每个 $T_\\ell$ 是 $N$ 重 Choi 空间上的复矩阵，每个 $K_\\ell$ 是任意全局 $N$ 量子比特信道的未归一化 Choi 矩阵。对每个 $\\gamma\\in[0,1]$，权重 $p_\\ell(\\gamma)=\\operatorname{Tr}(T_\\ell J_\\gamma^{\\otimes N})$ 均为非负实数，而且满足\n$$\n\\sum_{\\ell=0}^{L-1}p_\\ell(\\gamma)=1,\\qquad\n\\sum_{\\ell=0}^{L-1}p_\\ell(\\gamma)K_\\ell=J_\\gamma^{\\otimes N}.\n$$",
-          "title": "等查询数与输出数下有限结果迹配对无法精确克隆振幅阻尼信道",
+          "statement": "记 $\\mathcal D=\\{\\mathcal E_\\gamma:\\gamma\\in[0,1]\\}$ 为单量子比特振幅阻尼信道族。对每个正整数 $N$，作者猜想，任何使用同一未知信道 $\\mathcal E_\\gamma$ 的 $N$ 次查询的确定性测量后制备过程，都无法对全部 $\\gamma\\in[0,1]$ 精确输出联合信道 $\\mathcal E_\\gamma^{\\otimes N}$。\n\n测量可取任意可测结果空间 $(\\Omega,\\Sigma)$，包括连续结果，并允许一般查询过程。记 $\\mu_\\gamma$ 为结果律，$K(\\omega)$ 为结果 $\\omega$ 所对应的全局制备信道的未归一化 Choi 矩阵。要排除的精确性条件为\n$$\n\\int_\\Omega K(\\omega)\\,d\\mu_\\gamma(\\omega)=J_\\gamma^{\\otimes N}\n\\qquad\\text{对所有 }\\gamma\\in[0,1].\n$$\n其中 $J_\\gamma$ 为 $\\mathcal E_\\gamma$ 的未归一化 Choi 矩阵。同一套测量和条件制备必须对整个信道族同时满足等式。",
+          "title": "Sekatski、Guryanova、Kothakonda 与 Skotiniotis 关于振幅阻尼信道测量后制备精确克隆的猜想",
           "value": "相干构造在查询次数与输出副本数相等时达到精确克隆。有限矩阵结果说明，当未知信道的信息经由有限个经典结果传递且权重由迹配对给出时，精确克隆无法实现。每个结果都可以指定任意全局信道。"
         }
       },
       "source": {
         "authors": [
-          "Trureturing"
+          "Pavel Sekatski",
+          "Yelena Guryanova",
+          "Naga Bhavya Teja Kothakonda",
+          "Michalis Skotiniotis"
         ],
-        "locator": "Definitions and finite claim at lines 27 through 53. The theorem and proof at lines 230 through 254 exclude exact cloning with finitely many trace-pairing outcomes for any natural query count and any positive output count. Taking both counts to be the same positive integer proves the full frozen statement.",
+        "locator": "Page 17, Section V D 4, first paragraph after Equation 98.",
         "path": "README.md",
-        "prior_credit": "Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda and Michalis Skotiniotis posed the conjecture for arbitrary measure-and-prepare processes on page seventeen, in the first paragraph after Equation Ninety-Eight. Trureturing proved the finite trace-pairing theorem in the cited fixed declaration. The present statement specializes that theorem to equal positive query and output counts.",
-        "revision": "3a7cd8a362c95e56d724f4877f19cfdbd4cd09b4",
-        "sha256": "ff7f11c7a002d2df9cc4937ca12e9a5b99bc3ead402d9e10b46b0159aa7aaed0"
+        "prior_credit": "The authors posed the conjecture for arbitrary measure-and-prepare strategies. Trureturing contributors prove the finite trace-pairing special case.",
+        "revision": "f6ed5f7342aa82d43267b81cdb1d49d84c098646",
+        "sha256": "24aff4b74f959f1fe69ffaa45b02cfe8df5c6b32860f3650cdaceea6e5e87448"
       },
       "state": "preparing",
-      "target_digest": "8976a3840e5e403b16b940a2036237e13389f06d9d954246b2e4d8f8097c3a0f"
+      "target_digest": "5cb32a8672c306d45f87db973663754e4fafd6c25167af046dc1084ba85601ef"
     }
   }
 }
