@@ -34,11 +34,11 @@
         "locator": "Page 17, Section V D 4, first paragraph after Equation 98.",
         "path": "README.md",
         "prior_credit": "The authors posed the conjecture for arbitrary measure-and-prepare strategies. Trureturing contributors prove the finite trace-pairing special case.",
-        "revision": "f6ed5f7342aa82d43267b81cdb1d49d84c098646",
-        "sha256": "24aff4b74f959f1fe69ffaa45b02cfe8df5c6b32860f3650cdaceea6e5e87448"
+        "revision": "677806e8d204b01fd06c149ac177847722402797",
+        "sha256": "206d63b77b4a426513fe72d71dbfa71704c4620bdee8a8535bf1504c91c71081"
       },
       "state": "preparing",
-      "target_digest": "5cb32a8672c306d45f87db973663754e4fafd6c25167af046dc1084ba85601ef"
+      "target_digest": "a572c9db4941704e21dbfb3a033c8863a6022edc253cc9866334c31c2666fc17"
     }
   }
 }
