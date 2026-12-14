@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count one is included. The count zero is outside the paper task and would give the empty channel tensor product.",
+      "clause": "uniform-impossibility",
+      "conclusion": "The outer negation excludes a strategy attaining exactness uniformly and has the same direction as the impossibility conjecture.",
+      "definitions": "The same count indexes the query tuple and the prepared output channel, which implements the equal-count condition of the source.",
+      "dependencies": "The first paragraph after Equation Ninety-Eight is the original conjecture. Equations Five and Forty-Eight supply the uniform deterministic task.",
+      "hypotheses": "A positive count and deterministic behavior are required. The candidate measurement and preparation are chosen before the unknown parameter.",
+      "nonvacuity": "Positive counts are available and the two damping endpoints give distinct channels, so the task tests a genuine family of inputs.",
+      "quantifiers": "Every positive natural count is quantified first. The nonexistence of a strategy at that count governs all parameters simultaneously.",
+      "scope_and_credit": "The source authors conjecture impossibility for any measure-and-prepare process. The finite trace-pairing theorem addresses a special case of this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero damping gives the identity channel. Unit damping gives the discard-and-prepare-zero channel, with the square roots defined at both endpoints.",
+      "clause": "choi-convention",
+      "conclusion": "The two Kraus matrices yield the unnormalized Choi matrix, and its sitewise product yields the Choi matrix of the tensor-power channel.",
+      "definitions": "The first component of each Choi index is a reference bit and the second is an output bit. The Kraus matrix uses the output row and reference column.",
+      "dependencies": "Equations Eighty-Seven and Eighty-Eight define the family and Kraus operators. Equation Three supplies the reference-first Choi convention and its normalization.",
+      "hypotheses": "Throughout the task the real parameter is in the closed unit interval, where both square root arguments in the Kraus operators are nonnegative.",
+      "nonvacuity": "For every parameter in the interval the two Kraus operators satisfy completeness, so the family gives channels with identity reference marginal.",
+      "quantifiers": "The single-slot formula sums over both Kraus labels at every reference and output index pair. The product ranges over all query sites.",
+      "scope_and_credit": "These are the original authors’ amplitude-damping channels. The unnormalized convention rescales the paper’s normalized state by the input dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton and finite spaces are allowed. Continuous Borel outcome spaces are allowed. A normalized probability law excludes the empty space.",
+      "clause": "general-outcomes",
+      "conclusion": "The same impossibility statement ranges over discrete and continuous outcome models, including the paper’s general channel measurement framework.",
+      "definitions": "The measured outcome space carries the events used to define the tester law and the sigma algebra for the preparation entries.",
+      "dependencies": "Section Two, subsection A describes general channel queries. Section Four, subsection B uses continuous covariant measurements in its unitary example.",
+      "hypotheses": "Only a measurable outcome space is required by these binders. They impose no finiteness, countability, topology or parallel-query requirement.",
+      "nonvacuity": "A one-outcome tester has a deterministic classical output and can be followed by a fixed channel. Continuous outcome spaces can carry probability laws.",
+      "quantifiers": "A candidate chooses an outcome type with a measurable space, one tester and one preparation function before varying the damping parameter.",
+      "scope_and_credit": "Arbitrary outcomes preserve the scope of the original conjecture. The Trureturing declaration uses a finite index type for its outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite measurable partition gives finite additivity, and a density for a continuous measurement is represented by its integrals over events.",
+      "clause": "tester-effects",
+      "conclusion": "These conditions encode a positive operator-valued measure for the classical record produced by a channel measurement.",
+      "definitions": "An event effect acts on the finite-dimensional Choi space of all query slots. Its matrix entries specify countable additivity through a convergent sum.",
+      "dependencies": "The measurement-process definition in Section Two, subsection A gives a state-producing process followed by a measurement. Its event operators pull back through the linear Choi representation.",
+      "hypotheses": "Effects on measurable events are positive semidefinite, the empty event has zero effect, and disjoint joins satisfy countable additivity.",
+      "nonvacuity": "A tester that ignores the channels can use the tensor product of fixed input states with output identities as its total effect and assign it to a single outcome.",
+      "quantifiers": "Positivity ranges over every measurable event. Additivity ranges over every pairwise disjoint countable sequence of such events and each matrix entry.",
+      "scope_and_credit": "This is the event-based form of the source measurement. The target leaves query order open and uses positivity on the joint query Choi space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty event has mass zero, and the full event has mass one for every CPTP tuple, including the endpoint and identity channels.",
+      "clause": "tester-law",
+      "conclusion": "The trace pairing yields the probability of the event and determines the entire outcome law. Every term is finite because the law has mass one.",
+      "definitions": "The slot-channel predicate is positivity with identity reference marginal. The product of the slot Choi matrices is paired with the event effect by ordinary trace.",
+      "dependencies": "Section Two, subsection A and its first footnote give the linear channel-to-classical outcome rule. Appendix H describes the joint Choi input and trace pairing.",
+      "hypotheses": "Probability normalization is imposed for genuine channels at each slot, including heterogeneous tuples. The effect and the rule assigning laws are fixed.",
+      "nonvacuity": "The normalization domain contains tuples of arbitrary qubit channels. Choosing a fixed input state and ignoring the queried outputs provides a normalized tester.",
+      "quantifiers": "The law and trace rules hold for all independent CPTP slot assignments and every measurable event. The cloning task specializes the assignment to the same channel in all slots.",
+      "scope_and_credit": "The measurement representation uses independently accessible channel slots as in the paper. It does not constrain the effect to a parallel measurement on normalized Choi states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant functions are measurable, and the predicate applies at each outcome, including outcomes of zero probability and the single-site case.",
+      "clause": "global-preparation",
+      "conclusion": "The predicate admits arbitrary global channels and the measurability condition makes their average over outcomes meaningful.",
+      "definitions": "The sum over all tuples of output bits gives each reference marginal entry. The Kronecker delta expresses the identity on all reference sites.",
+      "dependencies": "The channel Choi correspondence gives complete positivity and trace preservation. The paragraph before Equation Forty-Eight specifies a global conditional channel.",
+      "hypotheses": "The preparation function is fixed across the damping family. Its channel at a given outcome is positive semidefinite and trace preserving.",
+      "nonvacuity": "For instance a constant identity channel is admissible, and channel matrices have fixed finite trace under the marginal constraint.",
+      "quantifiers": "The target requires a channel Choi matrix at every outcome and measurability for every reference-output matrix entry of the preparation.",
+      "scope_and_credit": "The original conjecture uses the general measure-and-prepare class of Equation Forty-Eight. Equation Forty-Nine presents an estimate-and-prepare subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes both damping endpoints and every intermediate parameter. The endpoints alone do not impose uniform exactness on the interval.",
+      "clause": "exactness",
+      "conclusion": "Equality of the integrated Choi entries means equality of the entire output channel. Unit fidelity of the normalized Choi states is equivalent to this equality.",
+      "definitions": "The measure is the tester law for the repeated unknown channel. The target entry is the sitewise tensor power of that channel’s Choi matrix.",
+      "dependencies": "Equation One defines state fidelity and Equation Three defines normalized Choi fidelity. Equation Forty-Eight provides the mixture that the integral expresses.",
+      "hypotheses": "The measurable channel preparations have bounded entries by positivity and fixed finite trace. This yields integrability under each probability law.",
+      "nonvacuity": "The preparation entries are bounded and the laws have mass one, so the integrals are well-defined for admissible candidates before imposing exactness.",
+      "quantifiers": "For every parameter in the closed interval and every matrix entry the same candidate strategy must obey the integral equality.",
+      "scope_and_credit": "The authors’ claim is the impossibility of exact attainment at equal counts. The formal statement concerns the full joint output channel.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c8373a877482ed6c17e60ce6cea3fd6d17660bd964779313c9adfa2986ad524",
+  "repository": "lean4human/L4H-20261210-034400-81E9-AmplitudeDampingFiniteMeasurePrepareCloning",
+  "reviewer_operation": "site-review-wTJMXxetGjq_efQg7fmvuiygOsfQB_qRb2GZW_nZ92k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph after Equation Ninety-Eight states the conjecture for any measure-and-prepare process at equal query and output counts. Equations Eighty-Seven and Eighty-Eight fix the full qubit amplitude-damping family. Equations One and Three convert exact channel fidelity to equality of Choi matrices. Equation Forty-Eight and its preceding paragraph cover a classical measurement followed by a general conditional output channel. The frozen text and target retain these domains, uniform quantifiers and the direction of impossibility. Probability laws on measurable events and integrable global preparations express the channel mixture, with finite and continuous outcomes both covered. The original authors retain credit for the conjecture and the finite Trureturing result covers only its stated special case.",
+  "source_digest": "206d63b77b4a426513fe72d71dbfa71704c4620bdee8a8535bf1504c91c71081",
+  "target_id": "proposition"
+}
