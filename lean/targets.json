@@ -24,6 +24,30 @@
           "value": "相干构造在查询次数与输出副本数相等时达到精确克隆。有限矩阵结果说明，当未知信道的信息经由有限个经典结果传递且权重由迹配对给出时，精确克隆无法实现。每个结果都可以指定任意全局信道。"
         }
       },
+      "review": {
+        "boundary_cases": "Both damping endpoints and the single-query case are included. Positive counts exclude the empty tensor target. If the outcome space is empty, it cannot support a probability law for the tuple of identity channels.",
+        "correspondence": {
+          "conclusion": "For each positive count there is no single deterministic measure-and-prepare strategy whose averaged prepared channel coincides with the joint target channel throughout the closed interval.",
+          "correspondence": "Equations One and Three identify unit channel fidelity with equality of normalized Choi states. Scaling both states by the common input dimension preserves equality. Equation Forty-Eight and the measurement definition give the conditional channel mixture, expressed as an entrywise integral for measurable outcomes.",
+          "definitions": "The target uses the Kraus operators of Equation Eighty-Eight, unnormalized reference-first Choi matrices, an event-indexed positive operator measure for the channel tester, and global channel Choi matrices for the conditional preparation.",
+          "hypotheses": "The query count is positive, each query is to the same unknown qubit amplitude-damping channel, and the tester and preparation are fixed across the full closed damping interval. The tester assigns a probability law to each independently chosen tuple of channel inputs.",
+          "reviewer": "site-review-wTJMXxetGjq_efQg7fmvuiygOsfQB_qRb2GZW_nZ92k",
+          "scope": "The conjecture covers deterministic measure-and-prepare strategies with arbitrary measurable outcomes and global preparations at equal counts. The earlier finite theorem is partial evidence. The frozen obligation concerns exact attainment and contains no quantitative fidelity bound.",
+          "source_statement": "The source is the conjecture on page seventeen, Section Five, subsection D, part four, in the first paragraph following Equation Ninety-Eight of the first arXiv version of Cloning Quantum Channels. It concerns exact cloning at equal query and output counts."
+        },
+        "dependencies": "The mathematical identification uses the channel fidelity and normalized Choi definitions, the channel-to-classical measurement rule, the measure-and-prepare decomposition and the amplitude-damping Kraus operators from the fixed paper.",
+        "domains": "The count ranges over positive natural numbers and the damping parameter over the real closed unit interval. Choi indices are tuples of reference and output bits, and the outcome type carries an arbitrary measurable space.",
+        "evidence": {
+          "audit_sha256": "aebbb4dd58ec67fc4b5d945ea582bec8f3fb0b4f25f100fa05b8c2f07987f5d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c8373a877482ed6c17e60ce6cea3fd6d17660bd964779313c9adfa2986ad524"
+        },
+        "nonvacuity": "The input family includes distinct channels at the two damping endpoints. Constant preparations and single-outcome testers exist, so the admissibility conditions have instances. The uniform exactness requirement is the obstruction under review.",
+        "preparer": "site-publication-677806e8d204b01fd06c149ac177847722402797",
+        "reviewer": "site-review-wTJMXxetGjq_efQg7fmvuiygOsfQB_qRb2GZW_nZ92k",
+        "source_sha256": "206d63b77b4a426513fe72d71dbfa71704c4620bdee8a8535bf1504c91c71081",
+        "target_digest": "a572c9db4941704e21dbfb3a033c8863a6022edc253cc9866334c31c2666fc17"
+      },
       "source": {
         "authors": [
           "Pavel Sekatski",
@@ -37,7 +61,7 @@
         "revision": "677806e8d204b01fd06c149ac177847722402797",
         "sha256": "206d63b77b4a426513fe72d71dbfa71704c4620bdee8a8535bf1504c91c71081"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a572c9db4941704e21dbfb3a033c8863a6022edc253cc9866334c31c2666fc17"
     }
   }

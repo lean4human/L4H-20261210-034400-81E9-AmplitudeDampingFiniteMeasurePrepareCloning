@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $N$, the authors conjecture that no deterministic measure-and-prepare process using $N$ queries of the same unknown $\\mathcal E_\\gamma$ can produce the joint channel $\\mathcal E_\\gamma^{\\otimes N}$ exactly for every $\\gamma\\in[0,1]$.",
+      "id": "uniform-impossibility",
+      "lean_fragment": "  ∀ N : ℕ, 1 ≤ N →\n    ¬ ∃ (Ω : Type) (m : MeasurableSpace Ω),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the computational basis the Kraus matrices are\n$$\nA_0=\\begin{pmatrix}1&0\\\\0&\\sqrt{1-\\gamma}\\end{pmatrix},\n\\qquad\nA_1=\\begin{pmatrix}0&\\sqrt{\\gamma}\\\\0&0\\end{pmatrix}.\n$$\nUse reference-first Choi coordinates, so\n$$\nJ_\\gamma[(r,o),(r',o')]=\\sum_{k=0}^1 A_k[o,r]\\,\\overline{A_k[o',r']}.\n$$",
+      "id": "choi-convention",
+      "lean_fragment": "noncomputable def adCloningChoi (γ : ℝ) : ADCloningQubitMatrix :=\n  let A : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ :=\n    ![!![1, 0; 0, (Real.sqrt (1 - γ) : ℂ)], !![0, (Real.sqrt γ : ℂ); 0, 0]]\n  fun x y => ∑ k, A k x.2 x.1 * star (A k y.2 y.1)\n\n/-- A product of Choi matrices for independently chosen query slots. -/\nnoncomputable def adCloningChoiProduct (N : ℕ) (C : Fin N → ADCloningQubitMatrix) :\n    ADCloningMatrix N :=\n  fun x y => ∏ i : Fin N, C i (x i) (y i)\n\nnoncomputable def adCloningChoiPower (N : ℕ) (γ : ℝ) : ADCloningMatrix N :=\n  adCloningChoiProduct N (fun _ => adCloningChoi γ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The measurement can have an arbitrary measurable outcome space $(\\Omega,\\Sigma)$, including continuous outcomes, and can use the query slots in a general process.",
+      "id": "general-outcomes",
+      "lean_fragment": "    ¬ ∃ (Ω : Type) (m : MeasurableSpace Ω),\n      letI : MeasurableSpace Ω := m\n      ∃ (tester : ADCloningTester N Ω) (prepare : Ω → ADCloningMatrix N),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The measurement is represented by positive semidefinite effects $T(S)$ indexed by measurable events $S\\in\\Sigma$. The effects vanish on the empty set and are countably additive entrywise.",
+      "id": "tester-effects",
+      "lean_fragment": "  effect : Set Ω → ADCloningMatrix N\n  effect_empty : effect ∅ = 0\n  effect_positive : ∀ S : Set Ω, MeasurableSet S → (effect S).PosSemidef\n  effect_countably_additive : ∀ events : ℕ → Set Ω,\n    (∀ n, MeasurableSet (events n)) →\n    Pairwise (fun i j => Disjoint (events i) (events j)) →\n    ∀ x y : ADCloningIndex N,\n      HasSum (fun n => effect (events n) x y) (effect (⋃ n, events n) x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every independently chosen tuple of qubit channels $(C_i)_{i=1}^N$, the measurement gives a probability law determined by\n$$\n\\mu_C(S)=\\operatorname{Tr}\\!\\left(T(S)\\bigotimes_{i=1}^N J(C_i)\\right)\n\\quad (S\\in\\Sigma).\n$$\nFor the cloning task, $\\mu_\\gamma$ is the law for the tuple with every slot equal to $\\mathcal E_\\gamma$.",
+      "id": "tester-law",
+      "lean_fragment": "  law : (Fin N → ADCloningQubitMatrix) → Measure Ω\n  law_probability : ∀ C : Fin N → ADCloningQubitMatrix,\n    (∀ i, adCloningIsQubitChannelChoi (C i)) → IsProbabilityMeasure (law C)\n  law_trace : ∀ C : Fin N → ADCloningQubitMatrix,\n    (∀ i, adCloningIsQubitChannelChoi (C i)) →\n    ∀ S : Set Ω, MeasurableSet S →\n      ((law C S).toReal : ℂ) = Matrix.trace (effect S * adCloningChoiProduct N C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The preparation $K$ is entrywise measurable. At each outcome it is positive semidefinite and satisfies $\\operatorname{Tr}_{\\mathrm{out}}K(\\omega)=I_{2^N}$. All output sites are traced out.",
+      "id": "global-preparation",
+      "lean_fragment": "def adCloningIsChannelChoi {N : ℕ} (K : ADCloningMatrix N) : Prop :=\n  K.PosSemidef ∧ ∀ r r' : Fin N → Fin 2,\n    ∑ o : Fin N → Fin 2, K (fun i => (r i, o i)) (fun i => (r' i, o i)) =\n      if r = r' then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\int_\\Omega K(\\omega)\\,d\\mu_\\gamma(\\omega)=J_\\gamma^{\\otimes N}\n\\qquad\\text{for every }\\gamma\\in[0,1].\n$$\nHere $J_\\gamma$ is the unnormalized Choi matrix of $\\mathcal E_\\gamma$. One fixed measurement and one fixed conditional preparation must satisfy the equation simultaneously for the entire family.",
+      "id": "exactness",
+      "lean_fragment": "        (∀ x y : ADCloningIndex N, Measurable (fun ω => prepare ω x y)) ∧\n        (∀ ω, adCloningIsChannelChoi (N := N) (prepare ω)) ∧\n        ∀ γ ∈ Set.Icc (0 : ℝ) 1,\n          ∀ x y : ADCloningIndex N,\n            let μ := tester.law (fun _ => adCloningChoi γ)\n            Integrable (fun ω => prepare ω x y) μ ∧\n              (∫ ω, prepare ω x y ∂μ) = adCloningChoiPower N γ x y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-677806e8d204b01fd06c149ac177847722402797",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the conjectured impossibility for every positive equal query and output count. It retains arbitrary measurable outcome spaces and outcome-dependent global channel preparations, and requires one fixed strategy to be exact for the whole damping family.",
+      "credit": "Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda and Michalis Skotiniotis state the conjecture in the first version of Cloning Quantum Channels. Trureturing contributors prove the finite-outcome case with trace-pairing weights.",
+      "motivation": "The paper constructs a coherent process that is exact when the number of queries equals the number of outputs. The conjecture asks whether deterministic cloning can achieve that same exactness when the measurement passes only a classical outcome to the preparation.",
+      "statement": "Let $\\mathcal D=\\{\\mathcal E_\\gamma:\\gamma\\in[0,1]\\}$ be the qubit amplitude-damping family. For each positive integer $N$, the authors conjecture that no deterministic measure-and-prepare process using $N$ queries of the same unknown $\\mathcal E_\\gamma$ can produce the joint channel $\\mathcal E_\\gamma^{\\otimes N}$ exactly for every $\\gamma\\in[0,1]$.\n\nThe measurement can have an arbitrary measurable outcome space $(\\Omega,\\Sigma)$, including continuous outcomes, and can use the query slots in a general process. If $\\mu_\\gamma$ is its outcome law and $K(\\omega)$ is the unnormalized Choi matrix of the global channel prepared at outcome $\\omega$, the exactness condition to rule out is\n$$\n\\int_\\Omega K(\\omega)\\,d\\mu_\\gamma(\\omega)=J_\\gamma^{\\otimes N}\n\\qquad\\text{for every }\\gamma\\in[0,1].\n$$\nHere $J_\\gamma$ is the unnormalized Choi matrix of $\\mathcal E_\\gamma$. One fixed measurement and one fixed conditional preparation must satisfy the equation simultaneously for the entire family.",
+      "title": "Sekatski–Guryanova–Kothakonda–Skotiniotis conjecture on exact measure-and-prepare cloning of amplitude-damping channels"
+    },
+    "zh": {
+      "contribution": "目标形式化每个正整数等查询数与输出数下的不可行性。测量结果空间可以是任意可测空间，制备可随结果选择任意全局信道，同一套策略必须对整个振幅阻尼信道族精确。",
+      "credit": "帕维尔·塞卡茨基、叶列娜·古里亚诺娃、纳加·巴维亚·特贾·科塔孔达和米哈利斯·斯科蒂尼奥蒂斯在《克隆量子信道》第一版提出该猜想。Trureturing 贡献者证明了权重由迹配对给出的有限结果情形。",
+      "motivation": "论文给出的相干过程在查询次数与输出副本数相等时达到精确克隆。猜想问测量阶段只向制备阶段传递一个经典结果时，确定性克隆能否达到同样的精确性。",
+      "statement": "记 $\\mathcal D=\\{\\mathcal E_\\gamma:\\gamma\\in[0,1]\\}$ 为单量子比特振幅阻尼信道族。对每个正整数 $N$，作者猜想，任何使用同一未知信道 $\\mathcal E_\\gamma$ 的 $N$ 次查询的确定性测量后制备过程，都无法对全部 $\\gamma\\in[0,1]$ 精确输出联合信道 $\\mathcal E_\\gamma^{\\otimes N}$。\n\n测量可取任意可测结果空间 $(\\Omega,\\Sigma)$，包括连续结果，并允许一般查询过程。记 $\\mu_\\gamma$ 为结果律，$K(\\omega)$ 为结果 $\\omega$ 所对应的全局制备信道的未归一化 Choi 矩阵。要排除的精确性条件为\n$$\n\\int_\\Omega K(\\omega)\\,d\\mu_\\gamma(\\omega)=J_\\gamma^{\\otimes N}\n\\qquad\\text{对所有 }\\gamma\\in[0,1].\n$$\n其中 $J_\\gamma$ 为 $\\mathcal E_\\gamma$ 的未归一化 Choi 矩阵。同一套测量和条件制备必须对整个信道族同时满足等式。",
+      "title": "Sekatski、Guryanova、Kothakonda 与 Skotiniotis 关于振幅阻尼信道测量后制备精确克隆的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034400-81E9-AmplitudeDampingFiniteMeasurePrepareCloning",
+  "review_scope": {
+    "boundary_cases": "Both damping endpoints and the single-query case are included. Positive counts exclude the empty tensor target. If the outcome space is empty, it cannot support a probability law for the tuple of identity channels.",
+    "correspondence": {
+      "conclusion": "For each positive count there is no single deterministic measure-and-prepare strategy whose averaged prepared channel coincides with the joint target channel throughout the closed interval.",
+      "correspondence": "Equations One and Three identify unit channel fidelity with equality of normalized Choi states. Scaling both states by the common input dimension preserves equality. Equation Forty-Eight and the measurement definition give the conditional channel mixture, expressed as an entrywise integral for measurable outcomes.",
+      "definitions": "The target uses the Kraus operators of Equation Eighty-Eight, unnormalized reference-first Choi matrices, an event-indexed positive operator measure for the channel tester, and global channel Choi matrices for the conditional preparation.",
+      "hypotheses": "The query count is positive, each query is to the same unknown qubit amplitude-damping channel, and the tester and preparation are fixed across the full closed damping interval. The tester assigns a probability law to each independently chosen tuple of channel inputs.",
+      "reviewer": "site-review-wTJMXxetGjq_efQg7fmvuiygOsfQB_qRb2GZW_nZ92k",
+      "scope": "The conjecture covers deterministic measure-and-prepare strategies with arbitrary measurable outcomes and global preparations at equal counts. The earlier finite theorem is partial evidence. The frozen obligation concerns exact attainment and contains no quantitative fidelity bound.",
+      "source_statement": "The source is the conjecture on page seventeen, Section Five, subsection D, part four, in the first paragraph following Equation Ninety-Eight of the first arXiv version of Cloning Quantum Channels. It concerns exact cloning at equal query and output counts."
+    },
+    "dependencies": "The mathematical identification uses the channel fidelity and normalized Choi definitions, the channel-to-classical measurement rule, the measure-and-prepare decomposition and the amplitude-damping Kraus operators from the fixed paper.",
+    "domains": "The count ranges over positive natural numbers and the damping parameter over the real closed unit interval. Choi indices are tuples of reference and output bits, and the outcome type carries an arbitrary measurable space.",
+    "nonvacuity": "The input family includes distinct channels at the two damping endpoints. Constant preparations and single-outcome testers exist, so the admissibility conditions have instances. The uniform exactness requirement is the obstruction under review.",
+    "preparer": "site-publication-677806e8d204b01fd06c149ac177847722402797",
+    "reviewer": "site-review-wTJMXxetGjq_efQg7fmvuiygOsfQB_qRb2GZW_nZ92k",
+    "source_sha256": "206d63b77b4a426513fe72d71dbfa71704c4620bdee8a8535bf1504c91c71081",
+    "target_digest": "a572c9db4941704e21dbfb3a033c8863a6022edc253cc9866334c31c2666fc17"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pavel Sekatski",
+      "Yelena Guryanova",
+      "Naga Bhavya Teja Kothakonda",
+      "Michalis Skotiniotis"
+    ],
+    "locator": "Page 17, Section V D 4, first paragraph after Equation 98.",
+    "path": "README.md",
+    "prior_credit": "The authors posed the conjecture for arbitrary measure-and-prepare strategies. Trureturing contributors prove the finite trace-pairing special case.",
+    "revision": "677806e8d204b01fd06c149ac177847722402797",
+    "sha256": "206d63b77b4a426513fe72d71dbfa71704c4620bdee8a8535bf1504c91c71081"
+  },
+  "source_digest": "206d63b77b4a426513fe72d71dbfa71704c4620bdee8a8535bf1504c91c71081",
+  "sources": {
+    "README.md": {
+      "sha256": "206d63b77b4a426513fe72d71dbfa71704c4620bdee8a8535bf1504c91c71081"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\nopen MeasureTheory\n\nabbrev ADCloningQubitIndex := Fin 2 × Fin 2\nabbrev ADCloningIndex (N : ℕ) := Fin N → ADCloningQubitIndex\nabbrev ADCloningQubitMatrix := Matrix ADCloningQubitIndex ADCloningQubitIndex ℂ\nabbrev ADCloningMatrix (N : ℕ) := Matrix (ADCloningIndex N) (ADCloningIndex N) ℂ\n\n/-- The unnormalized qubit Choi matrix in reference-first coordinates. -/\nnoncomputable def adCloningChoi (γ : ℝ) : ADCloningQubitMatrix :=\n  let A : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ :=\n    ![!![1, 0; 0, (Real.sqrt (1 - γ) : ℂ)], !![0, (Real.sqrt γ : ℂ); 0, 0]]\n  fun x y => ∑ k, A k x.2 x.1 * star (A k y.2 y.1)\n\n/-- A product of Choi matrices for independently chosen query slots. -/\nnoncomputable def adCloningChoiProduct (N : ℕ) (C : Fin N → ADCloningQubitMatrix) :\n    ADCloningMatrix N :=\n  fun x y => ∏ i : Fin N, C i (x i) (y i)\n\nnoncomputable def adCloningChoiPower (N : ℕ) (γ : ℝ) : ADCloningMatrix N :=\n  adCloningChoiProduct N (fun _ => adCloningChoi γ)\n\ndef adCloningIsQubitChannelChoi (C : ADCloningQubitMatrix) : Prop :=\n  C.PosSemidef ∧ ∀ r r' : Fin 2,\n    ∑ o : Fin 2, C (r, o) (r', o) = if r = r' then 1 else 0\n\n/-- A global channel Choi matrix has the identity reference marginal. -/\ndef adCloningIsChannelChoi {N : ℕ} (K : ADCloningMatrix N) : Prop :=\n  K.PosSemidef ∧ ∀ r r' : Fin N → Fin 2,\n    ∑ o : Fin N → Fin 2, K (fun i => (r i, o i)) (fun i => (r' i, o i)) =\n      if r = r' then 1 else 0\n\n/-- A general channel tester on a measurable outcome space.\n    Its law on each independently chosen tuple of channels is determined by the effects. -/\nstructure ADCloningTester (N : ℕ) (Ω : Type) [MeasurableSpace Ω] where\n  effect : Set Ω → ADCloningMatrix N\n  effect_empty : effect ∅ = 0\n  effect_positive : ∀ S : Set Ω, MeasurableSet S → (effect S).PosSemidef\n  effect_countably_additive : ∀ events : ℕ → Set Ω,\n    (∀ n, MeasurableSet (events n)) →\n    Pairwise (fun i j => Disjoint (events i) (events j)) →\n    ∀ x y : ADCloningIndex N,\n      HasSum (fun n => effect (events n) x y) (effect (⋃ n, events n) x y)\n  law : (Fin N → ADCloningQubitMatrix) → Measure Ω\n  law_probability : ∀ C : Fin N → ADCloningQubitMatrix,\n    (∀ i, adCloningIsQubitChannelChoi (C i)) → IsProbabilityMeasure (law C)\n  law_trace : ∀ C : Fin N → ADCloningQubitMatrix,\n    (∀ i, adCloningIsQubitChannelChoi (C i)) →\n    ∀ S : Set Ω, MeasurableSet S →\n      ((law C S).toReal : ℂ) = Matrix.trace (effect S * adCloningChoiProduct N C)\n\n/-- At equal positive query and output counts, no measure-and-prepare process\n    implements the N-fold amplitude-damping channel for every damping parameter. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 1 ≤ N →\n    ¬ ∃ (Ω : Type) (m : MeasurableSpace Ω),\n      letI : MeasurableSpace Ω := m\n      ∃ (tester : ADCloningTester N Ω) (prepare : Ω → ADCloningMatrix N),\n        (∀ x y : ADCloningIndex N, Measurable (fun ω => prepare ω x y)) ∧\n        (∀ ω, adCloningIsChannelChoi (N := N) (prepare ω)) ∧\n        ∀ γ ∈ Set.Icc (0 : ℝ) 1,\n          ∀ x y : ADCloningIndex N,\n            let μ := tester.law (fun _ => adCloningChoi γ)\n            Integrable (fun ω => prepare ω x y) μ ∧\n              (∫ ω, prepare ω x y ∂μ) = adCloningChoiPower N γ x y\n",
+    "state": "preparing",
+    "target_digest": "a572c9db4941704e21dbfb3a033c8863a6022edc253cc9866334c31c2666fc17"
+  },
+  "target_id": "proposition"
+}
