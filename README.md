@@ -44,7 +44,7 @@ Registration kind: `open-question`
 
 The authors posed the conjecture for arbitrary measure-and-prepare strategies. Trureturing contributors prove the finite trace-pairing special case.
 
-Previous manuscript commit: `3a7cd8a362c95e56d724f4877f19cfdbd4cd09b4`
+Previous manuscript commit: `f6ed5f7342aa82d43267b81cdb1d49d84c098646`
 
 ## 中文题名
 

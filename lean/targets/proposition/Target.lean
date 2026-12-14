@@ -10,7 +10,7 @@ abbrev ADCloningMatrix (N : ℕ) := Matrix (ADCloningIndex N) (ADCloningIndex N)
 
 /-- The unnormalized qubit Choi matrix in reference-first coordinates. -/
 noncomputable def adCloningChoi (γ : ℝ) : ADCloningQubitMatrix :=
-  let A : Fin 2 → ADCloningQubitMatrix :=
+  let A : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ :=
     ![!![1, 0; 0, (Real.sqrt (1 - γ) : ℂ)], !![0, (Real.sqrt γ : ℂ); 0, 0]]
   fun x y => ∑ k, A k x.2 x.1 * star (A k y.2 y.1)
 
