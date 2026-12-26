@@ -1,0 +1,92 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Exact measure-and-prepare cloning of amplitude-damping channels is impossible},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Quantum information; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{Exact measure-and-prepare cloning of amplitude-damping channels is impossible}
+\author{Haobo Ma\\\small \href{https://orcid.org/0009-0008-4944-977X}{ORCID 0009-0008-4944-977X}
+\and The Omega Institute\\\small A project of ChronoAI Pte.\ Ltd., Singapore}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+We rule out exact measure-and-prepare cloning of all qubit amplitude-damping channels at every equal positive query and output count. The tester may have any measurable outcome space in the trace-pairing model, and its conditional preparation may be a global channel. Positivity forces one real Choi entry of almost every preparation to equal a function of the damping parameter. A fixed event then has a discontinuous outcome probability, contradicting the tester model. Lean verifies the frozen proposition.
+\end{abstract}
+
+\section{Introduction}
+% Explain the question, answer, significance and relation to previous work.
+% Cite a posed problem or borrowed result at its exact source location,
+% for example \cite[Theorem~1.2]{source}. Introduce notation as it is needed.
+
+Sekatski, Guryanova, Kothakonda and Skotiniotis ask whether a deterministic measure-and-prepare strategy can use $N$ copies of an unknown amplitude-damping channel to output exactly $N$ copies for every damping parameter~\cite[Section~V.D.4, p.~17, paragraph after Eq.~(98)]{source}. The trace-pairing tester may have arbitrary measurable outcomes, and each preparation may act jointly on all outputs. A preceding Trureturing result treats finitely many effects and preparations~\cite{finite}. Here we use continuity of the probability of a single measurable event.
+
+\section{Main result}
+% State the theorem early and give its complete proof. Add lemmas, examples,
+% further sections and appendices where the mathematical argument needs them.
+
+\begin{theorem}\label{thm:main}
+For every integer $N\ge1$, let $J_\gamma$ be the unnormalized qubit Choi matrix of amplitude damping with $0\le\gamma\le1$. Let $\mu_\gamma$ be the probability law of a single tester, determined on every measurable event $B$ by $\mu_\gamma(B)=\operatorname{Tr}(T(B)J_\gamma^{\otimes N})$ for a fixed effect $T(B)$. No entrywise measurable preparation $K$ into positive semidefinite Choi matrices satisfying $\operatorname{Tr}_{\rm out}K=I$ can have $\int K\,d\mu_\gamma=J_\gamma^{\otimes N}$ entrywise for every $\gamma$.
+\end{theorem}
+
+\begin{proof}
+Suppose exactness holds. Set $s=\sqrt{1-\gamma}$. Index the Choi matrix by reference--output pairs at each of the $N$ slots. Let $x$ have all pairs $(0,0)$ and let $y$ differ from $x$ in one slot, with pair $(1,1)$. The Kraus matrices are $\operatorname{diag}(1,s)$ and $\sqrt\gamma\,|0\rangle\langle1|$. The ideal entries at $(x,x),(x,y),(y,y)$ are $1,s,s^2$, respectively.
+
+For each outcome $\omega$, set $a=K(\omega)_{xx}$, $b=\operatorname{Re}K(\omega)_{xy}$ and $c=K(\omega)_{yy}$. The diagonal entries are real and nonnegative. The trace-preserving marginal gives $a\le1$. Since its expectation is one, $a=1$ almost surely under each fixed $\mu_\gamma$. Positivity on the two-coordinate vector $(-u,1)$ gives $u^2a-2ub+c\ge0$ for every real $u$. With $u=s$ the expectation is $s^2-2s^2+s^2=0$, so this quadratic vanishes almost surely. On the intersection of the two full-measure sets, substitute $u=b$ to obtain $0\le c-b^2=-(b-s)^2$. Thus $b=s$ almost surely under $\mu_\gamma$.
+
+The event $B=\{\omega:b(\omega)=0\}$ is measurable by the entrywise assumption. The conclusion gives $\mu_\gamma(B)=0$ for $0\le\gamma<1$ and $\mu_1(B)=1$. The trace formula for this fixed $B$ is continuous on $[0,1]$: each Choi entry is continuous by the displayed Kraus matrices, and the trace is a finite sum of products. It must therefore give $\mu_1(B)=0$, a contradiction. Only full-measure sets under a single parameter law are intersected. The argument handles the shared endpoint using continuity of one probability.
+\end{proof}
+
+% Optional supporting material:
+% - Give the scope of Lean verification or finite computations where relevant,
+%   with a pinned .lean link or the exact finite domain and method.
+% - Use a comparison/coverage table only when it helps explain several results.
+% - Add acknowledgements, consequences or open questions when they add content.
+% - Use \appendix for lengthy supporting proofs that the main text references.
+
+\section{Formal verification}
+Lean 4.35.0 checks the frozen proposition as \texttt{wishpool\_solution}, using the three standard axioms. The frozen target has SHA-256 \nolinkurl{a572c9db4941704e21dbfb3a033c8863a6022edc253cc9866334c31c2666fc17}. The proof checks the Choi coordinates, the probability law, the almost-sure implications and the closure argument. It does not rely on the finite-outcome proof. It concerns exact equality for the full parameter interval, so it leaves approximate cloning and cloning a prescribed finite subfamily open. The pinned target and publication status are available on the \href{https://lean4human.org/en/problems/L4H-20261210-034400-81E9-AmplitudeDampingFiniteMeasurePrepareCloning}{Lean4Human topic page}. \href{https://github.com/lean4human/L4H-20261210-034400-81E9-AmplitudeDampingFiniteMeasurePrepareCloning/blob/3d1866701d20f1f77e246996919d50788ebf716e/lean/proofs/proposition/Solution.lean}{The verified Lean source} and \href{https://github.com/lean4human/L4H-20261210-034400-81E9-AmplitudeDampingFiniteMeasurePrepareCloning/actions/runs/52000928636/attempts/1}{the original CI receipt} refer to the first accepted solution.
+
+\paragraph{Contributions.} Haobo Ma used Lean4Human and its agents to conduct this study. A Heca research session running Codex (gpt-6.2-sol) developed and formalized the fixed-event argument. A Codex coordinator replayed Lean and drafted this note. The workflow used Lean4Human Auto and Prove 2.17.1 and Lean 4.35.0. The project workflow used a Heca research agent to develop the fixed-event argument and formalize it for arbitrary measurable outcomes. It used a coordinator to replay the frozen target and check the manuscript against the formal proof. The Omega Institute is a project of ChronoAI Pte.\ Ltd.; Lean4Human provides the topic and proof infrastructure. The authors share responsibility for the accuracy of the manuscript and corrections. The submission account is \texttt{ElonSG}.
+
+\begin{thebibliography}{9}
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{source} Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda, and Michalis Skotiniotis. \emph{Cloning Quantum Channels}. arXiv:2509.08059v1. \url{https://arxiv.org/abs/2509.08059v1}.
+\bibitem{finite} Trureturing contributors. \emph{AmplitudeDampingMeasurePrepareCloning.lean}, commit \texttt{60e05b8f}. \href{https://github.com/the-omega-institute/trureturing/blob/60e05b8f00446405fcf3d4251896a4c004852ef7/D5/S3/Quantum/QuantumChannels/AmplitudeDampingMeasurePrepareCloning.lean#L230-L254}{Finite-outcome theorem and proof, lines 230--254}.
+\end{thebibliography}
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\smallskip
+% Our short notes use CC BY 4.0. For other manuscripts, use the authors'
+% actual approved licence and update the PDF metadata above accordingly.
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and The Omega Institute.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"Exact measure-and-prepare cloning of amplitude-damping channels is impossible","abstract":"We rule out exact measure-and-prepare cloning of all qubit amplitude-damping channels at every equal positive query and output count. The tester may have any measurable outcome space in the trace-pairing model, and its conditional preparation may be a global channel. Positivity forces one real Choi entry of almost every preparation to equal a function of the damping parameter. A fixed event then has a discontinuous outcome probability, contradicting the tester model. Lean verifies the frozen proposition.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Lean4Human and its agents to select the question, prove the arbitrary-outcome impossibility, verify it in Lean and develop this note."}],"project_contribution":"The project workflow used a Heca research agent to develop the fixed-event argument and formalize it for arbitrary measurable outcomes. It used a coordinator to replay the frozen target and check the manuscript against the formal proof.","ai_use":"A Heca research session running Codex (gpt-6.2-sol) developed and formalized the fixed-event argument. A Codex coordinator replayed Lean and drafted this note. The workflow used Lean4Human Auto and Prove 2.17.1 and Lean 4.35.0."}
